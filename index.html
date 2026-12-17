@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPT Studio — Advanced PPT Designing Hub</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; scroll-behavior: smooth; }
+    body { margin: 0; background: #070e10; color: #f0fdf4; line-height: 1.6; }
+    .nav-wrap { background: #070e10; border-bottom: 1px solid #1d3b40; position: sticky; top: 0; z-index: 100; }
+    nav { padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; max-width: 1050px; margin: 0 auto; }
+    .logo { font-size: 20px; font-weight: 800; color: #6ee7b7; text-decoration: none; }
+    .logo span { color: #34d399; font-weight: 500; font-size: 14px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { color: #a7f3d0; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-cta { background: #34d399; color: #042f2e !important; padding: 7px 14px; border-radius: 6px; font-weight: 700 !important; }
+    header { text-align: center; padding: 55px 20px 45px; background: linear-gradient(180deg, #133835 0%, #070e10 100%); border-bottom: 1px solid #1d3b40; }
+    .hub-badge { display: inline-block; background: rgba(52, 211, 153, 0.14); border: 1px solid #34d399; color: #6ee7b7; padding: 5px 16px; border-radius: 30px; font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 14px; }
+    header h1 { font-size: 40px; margin: 0 0 12px; color: #ffffff; }
+    header h1 span { color: #34d399; }
+    header p { max-width: 640px; margin: 0 auto 24px; color: #cbd5e1; font-size: 16px; }
+    .hero-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { background: #34d399; color: #042f2e; padding: 12px 26px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .btn-secondary { background: #0e1c20; color: #6ee7b7; border: 1px solid #34d399; padding: 12px 22px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+    .wrapper { max-width: 980px; margin: 0 auto; padding: 20px; }
+    section { margin: 40px 0; }
+    .section-title { text-align: center; margin-bottom: 24px; }
+    .section-title h2 { font-size: 26px; color: #ffffff; margin: 0 0 6px; }
+    .section-title p { color: #a7f3d0; margin: 0; font-size: 15px; }
+    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .showcase-card { background: #0e1c20; border: 1px solid #1d3b40; border-radius: 12px; padding: 20px; }
+    .showcase-card h3 { margin: 0 0 8px; color: #6ee7b7; font-size: 18px; }
+    .showcase-card p { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+    .price-card { background: #0e1c20; border: 1px solid #1d3b40; border-radius: 12px; padding: 18px; text-align: center; cursor: pointer; position: relative; }
+    .price-card:hover { border-color: #34d399; background: #14282d; }
+    .price-card.featured { border: 2px solid #34d399; }
+    .ribbon { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: #34d399; color: #042f2e; font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 12px; white-space: nowrap; }
+    .price-card h3 { margin: 6px 0; font-size: 18px; color: #ffffff; }
+    .price-tag { font-size: 28px; font-weight: 800; color: #34d399; margin: 4px 0; }
+    .price-sub { font-size: 12px; color: #a7f3d0; margin-bottom: 12px; }
+    .select-pkg-btn { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #34d399; background: transparent; color: #6ee7b7; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .price-card:hover .select-pkg-btn, .price-card.featured .select-pkg-btn { background: #34d399; color: #042f2e; }
+    .split-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 780px) { .split-grid { grid-template-columns: 1fr; } header h1 { font-size: 30px; } .nav-links a:not(.nav-cta) { display: none; } }
+    .panel { background: #0e1c20; border: 1px solid #1d3b40; border-radius: 14px; padding: 24px; }
+    .panel.highlight-panel { border: 2px solid #34d399; background: #0d2124; }
+    .panel h3 { margin-top: 0; color: #6ee7b7; font-size: 21px; }
+    label { display: block; margin-top: 14px; font-weight: 600; font-size: 14px; color: #a7f3d0; }
+    input, select, textarea { width: 100%; padding: 11px; margin-top: 6px; border-radius: 8px; border: 1px solid #264b50; background: #070e10; color: #ffffff; font-size: 14px; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #34d399; }
+    .summary-strip { margin-top: 18px; padding: 14px; background: #070e10; border: 1px dashed #34d399; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .summary-strip .total-num { font-size: 28px; font-weight: 800; color: #34d399; }
+    .submit-btn { width: 100%; margin-top: 18px; padding: 14px; background: #34d399; color: #042f2e; border: none; border-radius: 8px; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .submit-btn:hover { background: #6ee7b7; }
+    .email-pill-box { background: #070e10; border: 1px solid #34d399; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 14px; font-size: 14px; }
+    .email-pill-box a { color: #6ee7b7; font-weight: 700; text-decoration: underline; }
+    .order-card { background: #070e10; border: 1px solid #1d3b40; border-left: 4px solid #34d399; padding: 16px; border-radius: 8px; margin-top: 14px; }
+    .order-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .order-header h4 { margin: 0; color: #6ee7b7; font-size: 17px; }
+    .badge { background: #34d399; color: #042f2e; padding: 3px 10px; border-radius: 4px; font-weight: 800; font-size: 12px; }
+    .order-card p { margin: 4px 0; font-size: 14px; color: #cbd5e1; }
+    .action-row { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+    .download-btn { background: #2dd4bf; color: #042f2e; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    .clear-btn { background: #ef4444; color: #ffffff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    footer { text-align: center; padding: 28px 20px; border-top: 1px solid #1d3b40; color: #a7f3d0; font-size: 14px; margin-top: 50px; }
+    footer a { color: #34d399; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav>
+      <a href="#" class="logo">PPT Studio <span>| Designing Hub</span></a>
+      <div class="nav-links">
+        <a href="#styles">Slide Styles</a>
+        <a href="#packages">Packages</a>
+        <a href="#doubt">Ask a Doubt</a>
+        <a href="#order" class="nav-cta">Order Now</a>
+      </div>
+    </nav>
+  </div>
+  <header>
+    <div class="hub-badge">Advanced PPT Designing Hub</div>
+    <h1>Turn Your Ideas Into <span>Stunning Slides</span></h1>
+    <p>Custom-built, high-impact presentations crafted for school projects, college seminars, and business pitches — delivered right on schedule.</p>
+    <div class="hero-buttons">
+      <a href="#order" class="btn-primary">Create Your PPT Order</a>
+      <a href="#packages" class="btn-secondary">View Slide Packages (₹49 – ₹379)</a>
+    </div>
+  </header>
+  <div class="wrapper">
+    <section id="styles">
+      <div class="section-title">
+        <h2>How PPT Studio Designs Your Slides</h2>
+        <p>Every deck includes clean typography, custom icons, and 2 free revisions.</p>
+      </div>
+      <div class="showcase-grid">
+        <div class="showcase-card">
+          <h3>1. Visual Infographics</h3>
+          <p>We transform heavy paragraphs into step-by-step diagrams, timelines, and icon cards that hold attention.</p>
+        </div>
+        <div class="showcase-card">
+          <h3>2. Clean Charts &amp; Tables</h3>
+          <p>Numbers and comparisons presented in crisp, color-matched graphs so your audience understands in seconds.</p>
+        </div>
+        <div class="showcase-card">
+          <h3>3. Modern Smooth Layouts</h3>
+          <p>Balanced spacing, readable fonts, and smooth transitions exported in both editable PPTX and PDF formats.</p>
+        </div>
+      </div>
+    </section>
+<section id="packages">
+      <div class="section-title">
+        <h2>Choose Your Slide Package</h2>
+        <p>Click any package below to select it automatically in the order form.</p>
+      </div>
+      <div class="pricing-grid" id="packageGrid"></div>
+    </section>
+
+    <section id="order">
+      <div class="split-grid">
+        <div class="panel">
+          <h3>Place Your PPT Studio Order</h3>
+          <form id="pptForm">
+            <label for="clientName">Your Full Name</label>
+            <input type="text" id="clientName" placeholder="Enter your full name" required>
+
+            <label for="phone">Your Phone Number (For Contact &amp; Fee Payment)</label>
+            <input type="tel" id="phone" placeholder="e.g., +91 98765 43210" required>
+
+            <label for="slides">Selected Slide Package</label>
+            <select id="slides" required></select>
+
+            <label for="topic">Designation / Details of the Topic</label>
+            <textarea id="topic" rows="4" placeholder="Enter your PPT title, subject, key points, or preferred color style..." required></textarea>
+
+            <label for="deadline">Time Needed to Prepare</label>
+            <input type="text" id="deadline" placeholder="e.g., Within 12 Hours / By Tomorrow 6 PM" required>
+
+            <div class="summary-strip">
+              <div>
+                <div style="font-size:12px; color:#a7f3d0;">Total Package Fee</div>
+                <div id="packageTag" style="font-weight:700; color:#ffffff;">10 Slides (Most Popular)</div>
+              </div>
+              <div class="total-num" id="totalFee">₹99</div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Order to PPT Studio</button>
+          </form>
+        </div>
+
+        <div class="panel highlight-panel" id="doubt">
+          <h3>Have a Doubt? Email Us</h3>
+          <div class="email-pill-box">
+            Direct Email:<br>
+            <a href="mailto:mishrashashi250@gmail.com">mishrashashi250@gmail.com</a>
+          </div>
+          <form id="doubtForm">
+            <label for="doubtName">Your Name</label>
+            <input type="text" id="doubtName" placeholder="Enter your name" required>
+
+            <label for="doubtMessage">Your Question or Doubt</label>
+            <textarea id="doubtMessage" rows="5" placeholder="Ask about custom slide topics, urgent delivery, or pricing..." required></textarea>
+
+            <button type="submit" class="submit-btn">Send Email to PPT Studio</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="orders-section">
+      <div class="panel">
+        <h3 style="text-align:center;">PPT Studio — Submitted Orders List</h3>
+        <div id="ordersList"></div>
+        <div class="action-row">
+          <button type="button" class="download-btn" id="btnDownload">Download Orders (.txt)</button>
+          <button type="button" class="clear-btn" id="btnClear">Clear All Orders</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <strong>PPT Studio — Advanced PPT Designing Hub</strong><br>
+    Direct Email: <a href="mailto:mishrashashi250@gmail.com">mishrashashi250@gmail.com</a>
+  </footer>
+  <script>
+    var STUDIO_EMAIL = "mishrashashi250@gmail.com";
+    var PKG_DATA = [
+      { count: "5 Slides", label: "5 Slides (Quick Mini Deck)", price: "49", sub: "Quick Mini Deck", ribbon: "", feat: false },
+      { count: "10 Slides", label: "10 Slides (Most Popular)", price: "99", sub: "School & College Starter", ribbon: "MOST POPULAR", feat: true },
+      { count: "15 Slides", label: "15 Slides (Save ₹10)", price: "139", sub: "Save ₹10 • Project Pack", ribbon: "", feat: false },
+      { count: "20 Slides", label: "20 Slides (Best Value)", price: "179", sub: "Charts & Infographics", ribbon: "BEST VALUE", feat: true },
+      { count: "25 Slides", label: "25 Slides (Save ₹30)", price: "219", sub: "Save ₹30 • Detailed Deck", ribbon: "", feat: false },
+      { count: "30 Slides", label: "30 Slides (Pro Deck)", price: "259", sub: "Pro Seminar Deck", ribbon: "", feat: false },
+      { count: "35 Slides", label: "35 Slides (Extended Deck)", price: "299", sub: "Extended Presentation", ribbon: "", feat: false },
+      { count: "40 Slides", label: "40 Slides (Mega Pack)", price: "339", sub: "Mega Presentation Pack", ribbon: "", feat: false },
+      { count: "45 Slides", label: "45 Slides (Max Value)", price: "379", sub: "Max Value Full Deck", ribbon: "", feat: false }
+    ];
+
+    var saved = localStorage.getItem("pptStudioOrders");
+    var orders = saved ? JSON.parse(saved) : [];
+
+    function safeText(str) {
+      var d = document.createElement("div");
+      d.appendChild(document.createTextNode(str));
+      return d.innerHTML;
+    }
+
+    function buildPackages() {
+      var grid = document.getElementById("packageGrid");
+      var sel = document.getElementById("slides");
+      for (var i = 0; i < PKG_DATA.length; i++) {
+        (function(p, idx) {
+          var val = p.label + "|" + p.price;
+          var opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = p.count + " — ₹" + p.price + (p.ribbon ? " (" + p.ribbon + ")" : "");
+          if (idx === 1) opt.selected = true;
+          sel.appendChild(opt);
+
+          var card = document.createElement("div");
+          card.className = "price-card" + (p.feat ? " featured" : "");
+          card.innerHTML = (p.ribbon ? '<div class="ribbon">' + p.ribbon + '</div>' : '') +
+            '<h3>' + p.count + '</h3><div class="price-tag">₹' + p.price + '</div>' +
+            '<div class="price-sub">' + p.sub + '</div>' +
+            '<button type="button" class="select-pkg-btn">Select ' + p.count + '</button>';
+          card.onclick = function() {
+            sel.value = val;
+            updateTotal();
+            document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+          };
+          grid.appendChild(card);
+        })(PKG_DATA[i], i);
+      }
+    }
+
+    function updateTotal() {
+      var v = document.getElementById("slides").value;
+      var bar = v.indexOf("|");
+      document.getElementById("packageTag").textContent = v.substring(0, bar);
+      document.getElementById("totalFee").textContent = "₹" + v.substring(bar + 1);
+    }
+
+    function showOrders() {
+      var box = document.getElementById("ordersList");
+      if (orders.length === 0) {
+        box.innerHTML = '<p style="text-align:center; color:#a7f3d0;">No orders submitted yet.</p>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < orders.length; i++) {
+        var o = orders[i];
+        html += '<div class="order-card"><div class="order-header"><h4>Order #' + (i + 1) + ': ' + safeText(o.name) + '</h4>' +
+          '<span class="badge">' + safeText(o.slideCount) + ' — ₹' + safeText(o.fee) + '</span></div>' +
+          '<p><strong>Phone:</strong> ' + safeText(o.phone) + '</p>' +
+          '<p><strong>Topic Designation:</strong> ' + safeText(o.topic) + '</p>' +
+          '<p><strong>Time Needed:</strong> ' + safeText(o.deadline) + '</p></div>';
+      }
+      box.innerHTML = html;
+    }
+
+    document.getElementById("slides").onchange = updateTotal;
+
+    document.getElementById("pptForm").onsubmit = function(e) {
+      e.preventDefault();
+      var v = document.getElementById("slides").value;
+      var bar = v.indexOf("|");
+      orders.push({
+        name: document.getElementById("clientName").value,
+        phone: document.getElementById("phone").value,
+        slideCount: v.substring(0, bar),
+        fee: v.substring(bar + 1),
+        topic: document.getElementById("topic").value,
+        deadline: document.getElementById("deadline").value
+      });
+      localStorage.setItem("pptStudioOrders", JSON.stringify(orders));
+      showOrders();
+      this.reset();
+      document.getElementById("slides").selectedIndex = 1;
+      updateTotal();
+      document.getElementById("orders-section").scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.getElementById("doubtForm").onsubmit = function(e) {
+      e.preventDefault();
+      var n = document.getElementById("doubtName").value.trim();
+      var m = document.getElementById("doubtMessage").value.trim();
+      var sub = encodeURIComponent("PPT Studio — Client Doubt from " + n);
+      var body = encodeURIComponent("Hello PPT Studio — Advanced PPT Designing Hub,\n\nMy Name: " + n + "\n\nMy Question / Doubt:\n" + m + "\n\nThank you!");
+      window.location.href = "mailto:" + STUDIO_EMAIL + "?subject=" + sub + "&body=" + body;
+    };
+
+    document.getElementById("btnDownload").onclick = function() {
+      if (orders.length === 0) { alert("No orders to download yet!"); return; }
+      var txt = "=== PPT STUDIO — ADVANCED PPT DESIGNING HUB (ORDERS) ===\n\n";
+      for (var i = 0; i < orders.length; i++) {
+        var o = orders[i];
+        txt += "Order #" + (i + 1) + "\nName: " + o.name + "\nPhone: " + o.phone + "\nPackage: " + o.slideCount + " (Total Fee: ₹" + o.fee + ")\nTopic: " + o.topic + "\nDeadline: " + o.deadline + "\n-------------------------\n";
+      }
+      var blob = new Blob([txt], { type: "text/plain" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "PPT_Studio_Orders.txt";
+      a.click();
+    };
+
+    document.getElementById("btnClear").onclick = function() {
+      orders = [];
+      localStorage.removeItem("pptStudioOrders");
+      showOrders();
+    };
+
+    buildPackages();
+    updateTotal();
+    showOrders();
+  </script>
+</body>
+</html>
